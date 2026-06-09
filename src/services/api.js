@@ -1,0 +1,21 @@
+import axios from 'axios';
+const API = axios.create({ baseURL: 'http://localhost:8083/api' });
+API.interceptors.request.use(config => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+export const register = (data) => API.post('/auth/register', data);
+export const login = (data) => API.post('/auth/login', data);
+export const getHalls = (city) => API.get('/halls', { params: city ? { city } : {} });
+export const getHall = (id) => API.get(`/halls/${id}`);
+export const createHall = (data) => API.post('/halls', data);
+export const updateHall = (id, data) => API.put(`/halls/${id}`, data);
+export const deleteHall = (id) => API.delete(`/halls/${id}`);
+export const getMyHalls = () => API.get('/halls/my');
+export const createBooking = (data) => API.post('/bookings', data);
+export const getMyBookings = () => API.get('/bookings/my');
+export const getHallBookings = (hallId) => API.get(`/bookings/hall/${hallId}`);
+export const checkAvailability = (hallId, date) => API.get('/bookings/availability', { params: { hallId, date } });
+export const updateBookingStatus = (id, status) => API.put(`/bookings/${id}/status`, null, { params: { status } });
+export const cancelBooking = (id) => API.put(`/bookings/${id}/cancel`);
